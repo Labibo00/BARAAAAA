@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#25202e">
+<title>إلى أرنوبتي 🐰❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #514459, #171824 75%);
+    color: white;
+    font-family: 'Amiri', serif;
+    overflow-x: hidden;
+}
+
+/* المشهد الأول */
+
+.intro {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+}
+
+.intro h2 {
+    color: #f2d8e2;
+    font-size: 25px;
+    font-weight: normal;
+    margin-bottom: 30px;
+}
+
+.dove {
+    font-size: 85px;
+    animation: fly 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px #fff7);
+}
+
+@keyframes fly {
+    0%,100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-22px) rotate(8deg); }
+}
+
+.envelope {
+    position: relative;
+    width: 250px;
+    height: 145px;
+    margin-top: 35px;
+    background: #d9b987;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 12px 35px #0007;
+    animation: fall 2s ease-out;
+    transition: transform .3s;
+}
+
+.envelope:hover {
+    transform: scale(1.06);
+}
+
+@keyframes fall {
+    from { transform: translateY(-150px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 125px solid transparent;
+    border-right: 125px solid transparent;
+    border-top: 90px solid #ead3ac;
+    z-index: 2;
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-left: 125px solid #c9a778;
+    border-right: 125px solid #c9a778;
+    border-top: 75px solid transparent;
+    z-index: 3;
+}
+
+.envelope-label {
+    position: absolute;
+    top: 42px;
+    right: 8px;
+    z-index: 4;
+    color: #513a36;
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 17px;
+    transform: rotate(-8deg);
+}
+
+.tap {
+    margin-top: 28px;
+    color: #f5dce6;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .45; }
+}
+
+/* الرسالة */
+
+.letter-area {
+    display: none;
+    min-height: 100vh;
+    padding: 30px 12px;
+    justify-content: center;
+    align-items: center;
+    perspective: 1500px;
+}
+
+.book {
+    width: 100%;
+    max-width: 720px;
+    position: relative;
+    transition: transform .9s;
+    transform-style: preserve-3d;
+}
+
+.book.flipped {
+    transform: rotateY(180deg);
+}
+
+.page {
+    background:
+      radial-gradient(#c7aa7930 1px, transparent 1px),
+      #fff4df;
+    background-size: 12px 12px;
+    color: #48362d;
+    border: 1px solid #c9a77c;
+    border-radius: 5px;
+    box-shadow: 0 15px 50px #0008;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    padding: 35px 30px;
+}
+
+.front {
+    position: relative;
+    max-height: 85vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.back {
+    position: absolute;
+    inset: 0;
+    min-height: 450px;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-y: auto;
+}
+
+h1 {
+    font-family: 'Aref Ruqaa', serif;
+    text-align: center;
+    color: #8c405a;
+    font-size: 37px;
+    margin: 0 0 15px;
+}
+
+.letter-text {
+    font-family: 'Amiri', serif;
+    font-size: 21px;
+    line-height: 2.05;
+    white-space: pre-line;
+    text-align: right;
+}
+
+.poem {
+    text-align: center;
+    color: #87415b;
+    font-weight: bold;
+    line-height: 2.2;
+    margin: 22px 0;
+    padding: 15px 5px;
+    border-top: 1px solid #cba98b;
+    border-bottom: 1px solid #cba98b;
+}
+
+.signature {
+    text-align: left;
+    color: #944c65;
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 28px;
+    margin-top: 25px;
+}
+
+.flip-btn, .answer-btn {
+    border: none;
+    border-radius: 30px;
+    background: #88465f;
+    color: white;
+    padding: 13px 28px;
+    font-family: 'Amiri', serif;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #0002;
+    transition: .25s;
+}
+
+.flip-btn {
+    display: block;
+    margin: 30px auto 0;
+}
+
+.flip-btn:hover, .answer-btn:hover {
+    background: #ad607d;
+    transform: translateY(-3px);
+}
+
+.back h2 {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 43px;
+    color: #88465f;
+    margin: 0 0 30px;
+}
+
+.answers {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    max-width: 310px;
+}
+
+.answer-btn {
+    width: 100%;
+}
+
+.footer-note {
+    margin-top: 35px;
+    font-size: 19px;
+    color: #82415a;
+}
+
+.result {
+    display: none;
+    margin-top: 25px;
+    font-size: 24px;
+    color: #9b4967;
+    font-family: 'Aref Ruqaa', serif;
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* القلوب */
+
+.hearts {
+    position: fixed;
+    pointer-events: none;
+    font-size: 23px;
+    animation: heartUp 3s linear forwards;
+    z-index: 10;
+}
+
+@keyframes heartUp {
+    from {
+        transform: translateY(0) rotate(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* الهواتف */
+
+@media(max-width:500px) {
+    .page { padding: 25px 19px; }
+    .letter-text { font-size: 19px; line-height: 2; }
+    h1 { font-size: 32px; }
+    .back h2 { font-size: 36px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- المشهد الأول -->
+
+<section class="intro" id="intro">
+
+    <h2>وصلت لك رسالة من حد بيحبك... 🩷</h2>
+
+    <div class="dove">🕊️</div>
+
+    <div class="envelope" onclick="openLetter()">
+        <span class="envelope-label">إلى أرنوبتي</span>
+    </div>
+
+    <div class="tap">اضغطي على الرسالة لفتحها 💌</div>
+
+</section>
+
+<!-- الرسالة -->
+
+<section class="letter-area" id="letterArea">
+
+<div class="book" id="book">
+
+    <!-- الوجه الأول -->
+
+    <div class="page front">
+
+        <h1>براء ❤️</h1>
+
+        <div class="letter-text">حبيبة قلبي
+
+أقسى شيء بحس بيه وبيتعبني إني مش قادر أخفف عنك اللي حصل، لأني بتألم عشانك أكثر ما بتألم لنفسي.
+
+يمكن أنا مش أفضل شخص قابلتيه في حياتك، يمكن في الأحسن، بس اختارتي تحبيني وتثقي فيا، ودي اللي بتخليني أحاول وأستحمل كل كلمة بتقوليها وتزعلني، وكل كلمة بتضرب في قلبي زي السكينة.
+
+بقول مش مشكلة، مش حاجة من اللي هي حست بيه، لأن أنا حسيت زيها وعارف هي كانت إزاي.
+
+أنا بعترفلك إنك كنتي أحسن مني بمراحل في التعامل مع الصدمة. يمكن اعترافي ده دليل على تعلقي بيكي زيادة، أو محاولة أصالح نفسي بيها معاكي.
+
+بس اللي عايزك تعرفيه إن الصدمة اللي كنت فيها كانت من شدة حبي ليكي، وإن إحساسي إن كل الضغط والتعب والمحاولات وموصلتش إحساس الفشل في تلبية ثقتك.
+
+حسيت إني اتسحقت تحت صخرة كبيرة ومسؤولية تجاه قلب اللي بحبها.
+
+ده اللي كنت عايز أقوله وأنا بكلمك في التليفون تاني يوم، بس مش عارف أطلعه.
+
+كان قلبي حاسس إن والدي ووالدك في البداية مش هيتفقوا، عشان هما خايفين على ولادهم زي بعض، وزي ما أنا وانتي كنا مختلفين سوا في الأول، بس كان أملي في ربنا كبير.
+
+اللي حصل ده خير عشان يبين لك إني حتى في الخصام مش وحش. جايز بتعصب بس برجع بصالح، وبإذن الله لما نبقى في بيت واحد ساعتها تبقي عارفة إزاي تمتصي غضبي قبل ما يحصل.
+
+معلش اتأخرنا نبدأ سوا، بس يمكن حكمة ربنا إنه عايزك تتعبي معايا في البداية وتفرحي معايا في النهاية، لأن الحاجة لما تيجي بعد تعب بتبقى أحلى.
+
+يمكن انتي مش أحلى واحدة في الدنيا، بس بالنسبة لي انتي الدنيا.
+
+يمكن لسانك عايز قطعة وبيرمي كلام يطحن الخاطر، بس في نفس الوقت لما تقولي اسمي بيه بنسى كل حاجة.
+
+زعلك صعب بس قلبك أبيض.
+
+ولحد دلوقتي حتى لو سألتيني بتحبني وبتحاول ليه هقولك معرفش.
+
+محدش بيعرف بيحب ليه وازاي، هي بتبقى من أول نظرة ومن أول ورقة زي ما بيقولوا.
+
+جايز مبقتش قادر أكتب شعر، بس حاسس إن أبيات القصيدة دي بتوصف حالي معاكي.</div>
+
+        <div class="poem">
+            لِعَيْنَيْكَ ما يَلْقَى الفُؤادُ وما لَقِي<br>
+            ولِلْحُبِّ ما لم يَبْقَ مِنِّي وما بَقِي<br><br>
+
+            وما كنتُ ممّن يدخلُ العشقُ قلبَهُ<br>
+            ولكنَّ مَن يُبصِرْ جفونَكِ يعشقِ<br><br>
+
+            وبينَ الرِّضا والسُّخطِ والقُربِ والنَّوى<br>
+            مجالٌ لدمعِ المُقلةِ المُترقرقِ<br><br>
+
+            وأحلى الهوى ما شكَّ في الوصلِ ربُّهُ<br>
+            وفي الهجرِ فهو الدهرَ يرجو ويتَّقي<br><br>
+
+            وغضبى من الإدلالِ سكرى من الصِّبا<br>
+            شفعتُ إليها من شبابي بريقِ<br><br>
+
+            وأشنبَ معسولِ الثنياتِ واضحٍ<br>
+            سترتُ فمي عنه فقبَّلَ مفرقي
+        </div>
+
+        <div class="signature">
+            من ثعلوبك 🦊❤️
+        </div>
+
+        <button class="flip-btn" onclick="flipPage()">
+            اقلبي الورقة 💌
+        </button>
+
+    </div>
+
+    <!-- الوجه الثاني -->
+
+    <div class="page back">
+
+        <h2>هتسامحيني؟ 🥺</h2>
+
+        <div class="answers">
+
+            <button class="answer-btn" onclick="choose(1)">
+                اه بحبك ❤️
+            </button>
+
+            <button class="answer-btn" onclick="choose(2)">
+                اه بموت فيك 🥹
+            </button>
+
+        </div>
+
+        <div class="result" id="result"></div>
+
+        <div class="footer-note">
+            متكدبيش على نفسك أكثر من كده 😏😌
+        </div>
+
+        <button class="flip-btn" onclick="flipPage()" style="margin-top:25px">
+            ارجعي للرسالة 📝
+        </button>
+
+    </div>
+
+</div>
+</section>
+
+<script>
+
+/* رابط تسجيل النتائج في Google Sheets */
+
+const TRACK_URL = "https://script.google.com/macros/s/AKfycbyh4v23zEgxSqhOW6HbdnDfo1GjDnyWY8_uu-peC_EljE-5A1SLhMcnHziBzIBZTySphw/exec";
+
+/* إرسال الحدث إلى Google Sheets */
+
+function trackEvent(event, choice = "") {
+
+    fetch(TRACK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify({
+            event: event,
+            choice: choice
+        })
+    }).catch(error => {
+        console.log("Tracking error:", error);
+    });
+
+}
+
+/* فتح الرسالة وتسجيل الحدث */
+
+function openLetter() {
+
+    document.getElementById('intro').style.display = 'none';
+
+    document.getElementById('letterArea').style.display = 'flex';
+
+    window.scrollTo(0, 0);
+
+    trackEvent("opened");
+
+    hearts();
+
+}
+
+/* قلب الورقة */
+
+function flipPage() {
+
+    document.getElementById('book').classList.toggle('flipped');
+
+    window.scrollTo(0, 0);
+
+}
+
+/* تسجيل الاختيار وعرض النتيجة */
+
+function choose(option) {
+
+    const result = document.getElementById('result');
+
+    if(option === 1) {
+
+        result.innerHTML =
+        'وأنا بحبك أكتر يا أرنوبتي ❤️🐰<br>ربنا يخليكي ليا وما يحرمنيش منك.';
+
+        trackEvent("choice", "اه بحبك");
+
+    }
+
+    if(option === 2) {
+
+        result.innerHTML =
+        'طب كده أنا بقيت أسعد ثعلوب في الدنيا! 🦊❤️<br>تعالي بقى ناخد حضن كبير وننسى الزعل.';
+
+        trackEvent("choice", "اه بموت فيك");
+
+    }
+
+    result.style.display = 'block';
+
+    document.querySelectorAll('.answer-btn').forEach(btn => {
+
+        btn.disabled = true;
+
+        btn.style.opacity = '.6';
+
+        btn.style.cursor = 'default';
+
+    });
+
+    hearts();
+
+}
+
+/* تأثير القلوب */
+
+function hearts() {
+
+    for(let i = 0; i < 18; i++) {
+
+        const heart = document.createElement('div');
+
+        heart.className = 'hearts';
+
+        heart.innerHTML = ['❤️','💕','💗','🩷'][
+            Math.floor(Math.random()*4)
+        ];
+
+        heart.style.left = Math.random()*100 + 'vw';
+
+        heart.style.bottom = '-30px';
+
+        heart.style.animationDelay = Math.random()*1.5 + 's';
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4500);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
